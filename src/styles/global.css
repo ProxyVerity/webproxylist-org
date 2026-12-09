@@ -466,6 +466,9 @@ h3 {
 .prose {
   max-width: var(--measure);
 }
+.wrap.prose {
+  max-width: var(--maxw);
+}
 .prose p,
 .prose li {
   overflow-wrap: anywhere;
