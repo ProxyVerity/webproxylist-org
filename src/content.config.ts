@@ -63,4 +63,21 @@ const providers = defineCollection({
     }),
 });
 
-export const collections = { providers };
+const tools = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/tools' }),
+  schema: z.object({
+    name: z.string().min(1),
+    domain: z.string().min(3),
+    url: z.string().url(),
+    category: z.string().min(1),
+    summary: z.string().min(40).max(320),
+    pricing: z.string().min(1),
+    specs: z.record(z.string(), z.string()).default({}),
+    kind: z.enum(['exchange', 'listing']),
+    backlink: z.string().url().optional(),
+    updated: z.coerce.date(),
+    order: z.number().int().default(100),
+  }),
+});
+
+export const collections = { providers, tools };

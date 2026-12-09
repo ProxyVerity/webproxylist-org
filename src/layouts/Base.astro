@@ -41,6 +41,7 @@ const year = new Date().getUTCFullYear();
         <span class="site-head__tag">Proxy provider directory</span>
         <nav class="site-nav">
           <a href="/" aria-current={path === '/' ? 'page' : undefined}>Directory</a>
+          <a href="/tools/" aria-current={path.startsWith('/tools/') ? 'page' : undefined}>Tools &amp; Services</a>
           <a href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a>
         </nav>
       </div>

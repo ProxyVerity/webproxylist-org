@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const tools = (await getCollection('tools')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name),
+);
+---
+
+<Base
+  title="Tools & Adjacent Services | webproxylist.org"
+  description="Adjacent services used alongside proxies: virtual payment cards, antidetect browsers, hosting, and privacy tools."
+  canonicalPath="/tools/"
+>
+  <div class="wrap intro">
+    <h1>Tools &amp; Adjacent Services</h1>
+    <p>
+      Services that pair with proxy workflows — virtual payment cards, privacy utilities,
+      antidetect browsers, and hosting infrastructure. Entries are not ranked.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <ul class="list">
+      {
+        tools.map((t) => (
+          <li class="row">
+            <a class="row__link" href={`/tools/${t.id}/`}>
+              <div class="row__head">
+                <span class="row__name">{t.data.name}</span>
+                <span class="row__domain">{t.data.domain}</span>
+                <span class="row__cat">{t.data.category}</span>
+              </div>
+              <p class="row__summary">{t.data.summary}</p>
+              <div class="row__meta">
+                <span>Pricing: {t.data.pricing}</span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

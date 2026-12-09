@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProviderLink from '../../components/ProviderLink.astro';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const monogram = d.name.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+---
+
+<Base
+  title={`${d.name} — ${d.category} | webproxylist.org`}
+  description={d.summary}
+  canonicalPath={`/tools/${entry.id}/`}
+>
+  <div class="wrap ph">
+    <div class="ph__top">
+      <span class="ph__mark" aria-hidden="true">{monogram}</span>
+      <div>
+        <h1>{d.name}</h1>
+        <div class="ph__domain">{d.domain}</div>
+      </div>
+    </div>
+
+    <p class="ph__summary">{d.summary}</p>
+    <ProviderLink href={d.url} kind={d.kind} class="cta">Visit {d.domain}</ProviderLink>
+
+    <dl class="specs">
+      <div class="specs__row">
+        <dt>Category</dt>
+        <dd>{d.category}</dd>
+      </div>
+      <div class="specs__row">
+        <dt>Pricing</dt>
+        <dd>{d.pricing}</dd>
+      </div>
+      {
+        Object.entries(d.specs).map(([term, value]) => (
+          <div class="specs__row">
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+      <div class="specs__row">
+        <dt>Entry updated</dt>
+        <dd>{d.updated.toISOString().slice(0, 10)}</dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="disclosure">
+      <p>
+        <strong>Disclosure.</strong> webproxylist.org is operated by the team behind
+        ProxyVerity. This directory does not rank services, and inclusion is not an
+        endorsement — see <a href="/about/">About</a>.
+      </p>
+    </div>
+
+    <p class="backlink"><a href="/tools/">&larr; All tools &amp; services</a></p>
+  </div>
+</Base>
