@@ -72,6 +72,8 @@ const tools = defineCollection({
     category: z.string().min(1),
     summary: z.string().min(40).max(320),
     pricing: z.string().min(1),
+    logo: z.string().optional(),
+    screenshot: z.string().optional(),
     specs: z.record(z.string(), z.string()).default({}),
     kind: z.enum(['exchange', 'listing']),
     backlink: z.string().url().optional(),

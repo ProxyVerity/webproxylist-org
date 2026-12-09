@@ -4,50 +4,72 @@ import { OWNER_URL } from '../lib/rel';
 ---
 
 <Base
-  title="About webproxylist.org"
-  description="Who runs webproxylist.org, how entries get here, and what inclusion does and does not mean."
+  title="About WebProxyList.org"
+  description="Who runs WebProxyList.org, what the directory covers, how entries are compiled, and how providers can submit updates or listings."
   canonicalPath="/about/"
 >
   <div class="wrap prose">
-    <h1 style="margin-top:36px">About this directory</h1>
+    <h1 style="margin-top:36px">About WebProxyList.org</h1>
 
     <p>
-      webproxylist.org is a directory of commercial proxy providers. Each entry is a single
-      page covering protocols, geography, rotation, pricing and intended use, so that someone
-      shopping for a provider can compare the things that actually differ between them.
+      <strong>WebProxyList.org</strong> is an independent, unranked directory of commercial
+      proxy providers and adjacent infrastructure tools. Instead of arbitrary star ratings or
+      pay-to-rank leaderboards, each service gets one structured profile covering protocols,
+      geographic coverage, rotation model, entry pricing, and primary use cases.
     </p>
 
-    <h2>Who runs it</h2>
+    <h2>What the Directory Covers</h2>
+    <ul>
+      <li>
+        <strong>Commercial Proxy Providers (<a href="/">Directory</a>):</strong> residential,
+        mobile, ISP, and datacenter proxy networks used for web scraping, ad verification,
+        QA testing, and market research.
+      </li>
+      <li>
+        <strong>Adjacent Tools &amp; Services (<a href="/tools/">Tools &amp; Services</a>):</strong>
+        supporting infrastructure commonly paired with proxies — virtual payment cards,
+        password managers, antidetect browsers, and privacy-focused hosting.
+      </li>
+    </ul>
+
+    <h2>Who Operates This Site</h2>
     <p>
-      This site is operated by the team behind <a href={OWNER_URL}>ProxyVerity</a>, which
-      publishes a free proxy list and a proxy checker. We say so here rather than leaving it
-      to be discovered: the directory covers a market we also work in, and you should know
-      that before you weigh anything on it.
+      WebProxyList.org is operated by the team behind <a href={OWNER_URL}>ProxyVerity</a>,
+      which maintains a free proxy list and a public proxy checker. We disclose this openly
+      because the directory covers a market we also operate in, and readers should know who
+      stands behind the site before weighing any information published here.
     </p>
 
-    <h2>How entries get here</h2>
+    <h2>Editorial &amp; Inclusion Policy</h2>
     <p>
-      Some entries are compiled by us from a provider's own public documentation and pricing
-      pages. Others carry a description supplied by the provider; those pages say so directly
-      above the text, every time. Nothing on this site is a paid review, and nothing here is
-      ranked, scored or awarded a position.
+      Entries are created in two ways:
     </p>
+    <ul>
+      <li>
+        <strong>Editorial listings</strong> compiled by our team from each service's publicly
+        documented pricing, technical docs, and feature pages.
+      </li>
+      <li>
+        <strong>Partner profiles</strong> published in collaboration with the service's own
+        team (for example, through mutual content partnerships). Partner-supplied descriptions
+        are clearly labeled.
+      </li>
+    </ul>
     <p>
-      Inclusion is not an endorsement, and absence is not a judgement — it usually just means
-      we have not written the page yet.
+      Nothing on WebProxyList.org is ranked, scored, or awarded a "#1" badge. Inclusion is not
+      an endorsement, and absence simply means a profile has not been added yet.
     </p>
 
-    <h2>What the numbers are worth</h2>
+    <h2>Data Accuracy &amp; Corrections</h2>
     <p>
-      Pricing, country coverage and feature lists come from the provider and change without
-      notice. Treat every figure here as a starting point for your own check, not as a
-      guarantee. Where a page states a date, that is when we last touched the entry.
+      Pricing, country counts, and feature sets come from each vendor and change without
+      notice. Treat every specification table as a starting point for your own verification,
+      not as a binding quote. Every entry displays the date it was last updated.
     </p>
-
-    <h2>Corrections</h2>
     <p>
-      If you run one of the services listed and something is wrong or out of date, tell us and
-      it gets fixed. Corrections do not require a relationship with us of any kind.
+      If you represent a listed provider and notice outdated pricing, changed protocols, or
+      inaccurate details, let us know and we will update the entry promptly — corrections never
+      require a commercial relationship.
     </p>
   </div>
 </Base>

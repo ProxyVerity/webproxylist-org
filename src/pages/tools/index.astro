@@ -8,7 +8,7 @@ const tools = (await getCollection('tools')).sort(
 ---
 
 <Base
-  title="Tools & Adjacent Services | webproxylist.org"
+  title="Tools & Adjacent Services | WebProxyList.org"
   description="Adjacent services used alongside proxies: virtual payment cards, antidetect browsers, hosting, and privacy tools."
   canonicalPath="/tools/"
 >
@@ -23,22 +23,59 @@ const tools = (await getCollection('tools')).sort(
   <div class="wrap">
     <ul class="list">
       {
-        tools.map((t) => (
-          <li class="row">
-            <a class="row__link" href={`/tools/${t.id}/`}>
-              <div class="row__head">
-                <span class="row__name">{t.data.name}</span>
-                <span class="row__domain">{t.data.domain}</span>
-                <span class="row__cat">{t.data.category}</span>
+        tools.map((t) => {
+          const monogram = t.data.name.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
+          const specValues = Object.values(t.data.specs).slice(0, 2);
+          return (
+            <li class="row">
+              <div class="row__id">
+                {t.data.logo ? (
+                  <img class="row__mark" src={t.data.logo} alt="" width="34" height="34" loading="lazy" />
+                ) : (
+                  <span class="row__mark" aria-hidden="true">{monogram}</span>
+                )}
+                <div>
+                  <h2 class="row__name"><a href={`/tools/${t.id}/`}>{t.data.name}</a></h2>
+                  <div class="row__domain">{t.data.domain}</div>
+                </div>
               </div>
+
               <p class="row__summary">{t.data.summary}</p>
-              <div class="row__meta">
-                <span>Pricing: {t.data.pricing}</span>
+
+              <div class="row__specs">
+                <div><b>{t.data.category}</b></div>
+                {specValues.map((val) => <div>{val}</div>)}
               </div>
-            </a>
-          </li>
-        ))
+
+              <div class="row__price">
+                <span class="amount">{t.data.pricing}</span>
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
   </div>
+
+  <section class="wrap prose" style="margin-top:48px">
+    <h2>Why We Maintain an Adjacent Tools Directory</h2>
+    <p>
+      Proxy networks rarely operate in isolation. Developers, QA engineers, media buyers, and
+      data teams almost always combine proxies with supporting infrastructure: password managers
+      for shared credentials, virtual payment cards to isolate recurring SaaS and ad billing,
+      antidetect browsers for multi-profile workflows, and reliable VPS hosting.
+    </p>
+    <p>
+      This section of <strong>WebProxyList.org</strong> documents those supporting tools using
+      the same compact, no-hype format as our main proxy provider directory — one page per
+      service, structured key specifications, transparent pricing, and clear disclosure of how
+      each entry was compiled.
+    </p>
+    <h3>Submitting a Service</h3>
+    <p>
+      If you operate a payment platform, privacy utility, antidetect browser, or hosting service
+      relevant to proxy users, see our <a href="/about/">About &amp; Inclusion Policy</a> for
+      how entries are added and updated.
+    </p>
+  </section>
 </Base>

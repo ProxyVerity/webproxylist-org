@@ -9,7 +9,7 @@ const providers = (await getCollection('providers')).sort(
 ---
 
 <Base
-  title="webproxylist.org — proxy provider directory"
+  title="WebProxyList.org — Proxy Provider Directory"
   description="A directory of commercial proxy providers: protocols, coverage, rotation, pricing and what each service is built for."
   canonicalPath="/"
 >
@@ -43,4 +43,28 @@ const providers = (await getCollection('providers')).sort(
       }
     </ul>
   </div>
+
+  <section class="wrap prose" style="margin-top:48px">
+    <h2>What WebProxyList.org Is Built For</h2>
+    <p>
+      Choosing a commercial proxy provider usually means sifting through inflated IP pool
+      claims, buried pricing tiers, and affiliate-driven top-10 lists. <strong>WebProxyList.org</strong>
+      takes the opposite approach: an unranked, specification-first directory where every
+      provider gets a single structured profile.
+    </p>
+    <p>
+      Each listing highlights the parameters that actually affect production workloads —
+      supported protocols (HTTP, HTTPS, SOCKS5), geographic targeting, rotation behavior, API
+      availability, and entry-level pricing — so engineers, researchers, and operations teams
+      can shortlist candidates quickly and verify details directly on the provider's site.
+    </p>
+    <h3>Proxies and Supporting Infrastructure</h3>
+    <p>
+      Alongside commercial residential, mobile, and datacenter proxy networks listed above, we
+      also maintain a separate <a href="/tools/">Tools &amp; Adjacent Services</a> section
+      covering password managers, virtual payment cards, and privacy utilities commonly used in
+      the same stack. Read more about our methodology and ownership on the{' '}
+      <a href="/about/">About</a> page.
+    </p>
+  </section>
 </Base>
